@@ -261,33 +261,41 @@ export default function DiaryDetail() {
                                             }`}
                                     >
                                         {/* Author Header */}
-                                        <div className="flex items-center justify-between border-b border-base-200/60 dark:border-base-800/20 pb-3">
-                                            <div className="flex items-center gap-3">
+                                        <div className="flex items-center justify-between gap-3 border-b border-base-200/60 dark:border-base-800/20 pb-3.5">
+                                            <div className="flex items-center gap-3 min-w-0 flex-1">
                                                 {avatarUrl ? (
-                                                    <img src={avatarUrl} alt={authorName} className={`w-16 h-16 rounded-full object-cover border ${isMe ? "border-primary/20" : "border-secondary/20"}`} />
+                                                    <img src={avatarUrl} alt={authorName} className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full object-cover border ${isMe ? "border-primary/20" : "border-secondary/20"}`} />
                                                 ) : (
-                                                    <div className={`w-16 h-16 rounded-full flex items-center justify-center font-bold text-sm ${isMe ? "bg-primary/10 text-primary" : "bg-secondary/10 text-secondary"}`}>
+                                                    <div className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full flex items-center justify-center font-bold text-sm ${isMe ? "bg-primary/10 text-primary" : "bg-secondary/10 text-secondary"}`}>
                                                         {authorName.charAt(0).toUpperCase()}
                                                     </div>
                                                 )}
-                                                <div>
-                                                    <h4 className="text-sm font-extrabold text-base-content">{authorName}</h4>
-                                                    <span className="text-[10px] text-base-content/40 font-semibold uppercase tracking-wider">
+                                                <div className="min-w-0">
+                                                    <h4 className="text-sm sm:text-base font-extrabold text-base-content truncate">{authorName}</h4>
+                                                    <span className="text-[10px] text-base-content/40 font-semibold uppercase tracking-wider block">
                                                         {isMe ? "Tu entrada" : "Entrada de tu pareja"}
                                                     </span>
                                                 </div>
                                             </div>
 
                                             {/* Mood Badge */}
-                                            <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border text-[11px] font-bold shadow-2xs ${moodData.className || "bg-base-200/50 border-base-300/80"}`}>
-                                                {moodData.photo ? (
-                                                    <img src={moodData.photo} alt={moodData.title} className="w-5 h-5 object-contain drop-shadow-xs" />
-                                                ) : (
-                                                    <span className="text-sm select-none" role="img" aria-label={moodData.title}>
-                                                        {moodData.emoji}
-                                                    </span>
-                                                )}
-                                                <span>{moodData.title}</span>
+                                            <div className={`inline-flex flex-col items-center justify-center gap-1 px-3 py-2 min-w-22 sm:min-w-26 rounded-2xl border shadow-2xs shrink-0 ${moodData.className || "bg-base-200/50 border-base-300/80"}`}>
+                                                <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+                                                    {moodData.photo ? (
+                                                        <img
+                                                            src={moodData.photo}
+                                                            alt={moodData.title}
+                                                            className="w-full h-full object-contain drop-shadow-sm select-none"
+                                                        />
+                                                    ) : (
+                                                        <span className="text-4xl sm:text-5xl leading-none select-none" role="img" aria-label={moodData.title}>
+                                                            {moodData.emoji}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <span className="text-[11px] sm:text-xs font-bold leading-tight text-center">
+                                                    {moodData.title}
+                                                </span>
                                             </div>
                                         </div>
 
@@ -324,7 +332,7 @@ export default function DiaryDetail() {
                 modalTitle={myEntry ? "Editar mi entrada" : "Crear entrada"}
                 modalSubtitle={myEntry ? "Actualiza lo que sentiste y pensaste hoy" : "Escribe lo que sentiste y pensaste hoy"}
                 ref={refModal}
-                className="max-w-md"
+                className="max-w-lg"
             >
                 <form className="flex flex-col gap-5 pt-2" onSubmit={handleSubmit(handleSubmitDiary)}>
                     <div className="form-control">

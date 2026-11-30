@@ -2,6 +2,7 @@ import enamoradoJo from "../assets/img/stikers/Josue/enamorado_jo.webp";
 import enamoradaEv from "../assets/img/stikers/Evelyn/enamorada_ev.webp";
 import tristeJo from "../assets/img/stikers/Josue/triste_jo.webp";
 import tristeEv from "../assets/img/stikers/Evelyn/triste_ev.webp";
+import cariñosoJo from "../assets/img/stikers/Josue/cariñoso_jo.webp"
 
 export const MOODS_MALE = [
     {
@@ -57,7 +58,7 @@ export const MOODS_MALE = [
         title: "Cariñoso",
         description: "Solo quiero abrazos y mimos",
         className: "bg-pink-500/10 dark:bg-pink-400/10 border border-pink-500/20 dark:border-pink-400/30 text-base-content",
-        photo: "",
+        photo: cariñosoJo,
         emoji: "🤗",
     },
     {
@@ -150,7 +151,7 @@ export const MOODS_FEMALE = [
 ];
 
 export function getMoodsByGender(gender) {
-    return gender === "female" ? MOODS_FEMALE : MOODS_MALE;
+    return gender?.toString().trim().toLowerCase() === "female" ? MOODS_FEMALE : MOODS_MALE;
 }
 
 export function getMoodData(gender, moodTitle) {

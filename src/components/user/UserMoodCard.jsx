@@ -79,8 +79,8 @@ export default function UserMoodCard() {
             >
                 <div className="h-4 w-32 bg-base-300/50 rounded-full animate-pulse" />
                 <div className="grid grid-cols-2 gap-3 pt-1">
-                    <div className="h-24 bg-base-200/60 dark:bg-base-800/40 rounded-2xl animate-pulse" />
-                    <div className="h-24 bg-base-200/60 dark:bg-base-800/40 rounded-2xl animate-pulse" />
+                    <div className="h-36 sm:h-40 bg-base-200/60 dark:bg-base-800/40 rounded-2xl animate-pulse" />
+                    <div className="h-36 sm:h-40 bg-base-200/60 dark:bg-base-800/40 rounded-2xl animate-pulse" />
                 </div>
             </motion.div>
         );
@@ -103,8 +103,7 @@ export default function UserMoodCard() {
                         <motion.div
                             whileHover={touchHover({ rotate: 180 })}
                             transition={{ duration: 0.3 }}
-                        >
-                            <Sparkles className="w-3.5 h-3.5 fill-primary/20" />
+                        >                            
                         </motion.div>
                         <span>Nuestros Ánimos</span>
                     </div>
@@ -131,9 +130,9 @@ export default function UserMoodCard() {
                     <motion.div
                         whileHover={touchHover({ scale: 1.02, y: -2 })}
                         transition={mobileSpring}
-                        className={`p-3 rounded-2xl border transition-colors duration-200 flex flex-col items-center justify-center text-center shadow-2xs ${userMoodData.className || "bg-base-200/50 border-base-300/80"}`}
+                        className={`p-3.5 sm:p-4 rounded-2xl border transition-colors duration-200 flex flex-col items-center justify-center text-center shadow-2xs ${userMoodData.className || "bg-base-200/50 border-base-300/80"}`}
                     >
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/60 mb-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/60 mb-1.5">
                             Tú
                         </span>
                         <AnimatePresence mode="wait">
@@ -143,22 +142,22 @@ export default function UserMoodCard() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.2 }}
-                                className="w-12 h-12 rounded-xl flex items-center justify-center mb-1"
+                                className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center mb-1.5"
                             >
                                 {userMoodData.photo ? (
                                     <img
                                         src={userMoodData.photo}
                                         alt={userMoodData.title}
-                                        className="w-10 h-10 object-contain drop-shadow-xs"
+                                        className="w-full h-full object-contain drop-shadow-sm select-none"
                                     />
                                 ) : (
-                                    <span className="text-2xl select-none" role="img" aria-label={userMoodData.title}>
+                                    <span className="text-4xl sm:text-5xl leading-none select-none" role="img" aria-label={userMoodData.title}>
                                         {userMoodData.emoji}
                                     </span>
                                 )}
                             </motion.div>
                         </AnimatePresence>
-                        <span className="text-xs font-bold text-base-content truncate w-full">
+                        <span className="text-xs sm:text-sm font-bold text-base-content truncate w-full">
                             {userMoodData.title}
                         </span>
                     </motion.div>
@@ -167,9 +166,9 @@ export default function UserMoodCard() {
                     <motion.div
                         whileHover={touchHover({ scale: 1.02, y: -2 })}
                         transition={mobileSpring}
-                        className={`p-3 rounded-2xl border transition-colors duration-200 flex flex-col items-center justify-center text-center shadow-2xs ${partnerMoodData.className || "bg-base-200/50 border-base-300/80"}`}
+                        className={`p-3.5 sm:p-4 rounded-2xl border transition-colors duration-200 flex flex-col items-center justify-center text-center shadow-2xs ${partnerMoodData.className || "bg-base-200/50 border-base-300/80"}`}
                     >
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/60 mb-1 flex items-center gap-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/60 mb-1.5 flex items-center gap-1">
                             <Heart className="w-2.5 h-2.5 fill-secondary text-secondary animate-pulse" />
                             Parejita
                         </span>
@@ -180,22 +179,22 @@ export default function UserMoodCard() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.2 }}
-                                className="w-12 h-12 rounded-xl flex items-center justify-center mb-1"
+                                className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center mb-1.5"
                             >
                                 {partnerMoodData.photo ? (
                                     <img
                                         src={partnerMoodData.photo}
                                         alt={partnerMoodData.title}
-                                        className="w-10 h-10 object-contain drop-shadow-xs"
+                                        className="w-full h-full object-contain drop-shadow-sm select-none"
                                     />
                                 ) : (
-                                    <span className="text-2xl select-none" role="img" aria-label={partnerMoodData.title}>
+                                    <span className="text-4xl sm:text-5xl leading-none select-none" role="img" aria-label={partnerMoodData.title}>
                                         {partnerMoodData.emoji}
                                     </span>
                                 )}
                             </motion.div>
                         </AnimatePresence>
-                        <span className="text-xs font-bold text-base-content truncate w-full">
+                        <span className="text-xs sm:text-sm font-bold text-base-content truncate w-full">
                             {partnerMoodData.title}
                         </span>
                     </motion.div>
@@ -208,7 +207,7 @@ export default function UserMoodCard() {
                     <div className="space-y-4">
                         <input type="hidden" {...register("mood")} />
 
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                             {moodsList.map((mood) => {
                                 const isSelected = activeMood.toLowerCase() === mood.title.toLowerCase();
                                 return (
@@ -222,25 +221,25 @@ export default function UserMoodCard() {
                                             setActiveMood(mood.title);
                                             setValue("mood", mood.title);
                                         }}
-                                        className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition-colors duration-200 cursor-pointer ${isSelected
+                                        className={`flex flex-col items-center justify-center py-3 px-2 min-h-32 sm:min-h-36 rounded-2xl border transition-colors duration-200 cursor-pointer ${isSelected
                                             ? "border-primary bg-primary/10 dark:bg-primary/15 shadow-xs ring-2 ring-primary/40"
                                             : "border-base-200 active:border-primary/20 md:hover:border-base-300 dark:border-base-800 dark:md:hover:border-base-750 bg-base-100 dark:bg-base-950/20"
                                             }`}
                                     >
-                                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-3xs mb-2 transition-transform duration-200 ${isSelected ? "scale-110" : ""}`}>
+                                        <div className={`w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center mb-1.5 transition-transform duration-200 ${isSelected ? "scale-105" : ""}`}>
                                             {mood.photo ? (
                                                 <img
                                                     src={mood.photo}
                                                     alt={mood.title}
-                                                    className="w-10 h-10 object-contain rounded-lg"
+                                                    className="w-full h-full object-contain drop-shadow-sm select-none"
                                                 />
                                             ) : (
-                                                <span className="text-2xl select-none" role="img" aria-label={mood.title}>
+                                                <span className="text-4xl sm:text-5xl leading-none select-none" role="img" aria-label={mood.title}>
                                                     {mood.emoji}
                                                 </span>
                                             )}
                                         </div>
-                                        <span className="text-xs font-semibold text-base-content/85 text-center truncate w-full">
+                                        <span className="text-xs sm:text-sm font-semibold text-base-content/85 text-center truncate w-full px-1">
                                             {mood.title}
                                         </span>
                                     </motion.button>
