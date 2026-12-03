@@ -1,4 +1,4 @@
-import { Lock, Palette, Camera, Pencil, User, AtSign, Trash2, MapPin, ChevronDown, Check, Sun, Moon } from 'lucide-react';
+import { Lock, Palette, Camera, Pencil, User, AtSign, Trash2, MapPin, ChevronDown, Check, Sun, Moon, FlaskConical } from 'lucide-react';
 import { updateInfo, getUserProfile, uploadAvatar, deleteAvatar } from '../../services/user/userService';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { touchHover, tapFeedback, mobileSpring } from '@/utils/motion';
@@ -500,6 +500,41 @@ export default function Configuration() {
                             </div>
                         )}
                     </div>
+                </div>
+            </motion.div>
+
+            {/* TESTING PAGE */}
+            <motion.div
+                variants={cardVariants}
+                whileHover={touchHover({ y: -2 })}
+                transition={mobileSpring}
+                className="card bg-base-100 rounded-3xl border border-base-200/50 shadow-sm"
+            >
+                <div className="card-body p-6 flex flex-row items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                        <div className="p-3 rounded-2xl bg-accent/10 text-accent shrink-0">
+                            <FlaskConical size={20} />
+                        </div>
+                        <div>
+                            <h2 className="font-semibold text-base text-base-content">
+                                Página de pruebas
+                            </h2>
+                            <p className="text-xs text-base-content/50 mt-0.5">
+                                Accede a la sección de testing y galería de componentes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <motion.button
+                        type="button"
+                        whileHover={touchHover({ scale: 1.05 })}
+                        whileTap={tapFeedback.button}
+                        transition={mobileSpring}
+                        className="btn btn-primary btn-sm rounded-full px-5 font-semibold text-xs shrink-0"
+                        onClick={() => navigate('/testing')}
+                    >
+                        Ir a Testing
+                    </motion.button>
                 </div>
             </motion.div>
             <Alert ref={alertRef} />

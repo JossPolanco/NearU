@@ -1,4 +1,4 @@
-import { UploadPanel, GalleryPanel, Modal, UserMoodCard, Alert } from "@/components";
+import { UploadPanel, GalleryPanel, Modal, UserMoodCard, Alert, MoodStickersGallery } from "@/components";
 import { getCurrentUser } from '@/services/user';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
@@ -155,6 +155,12 @@ export default function TestingPage() {
             <div className="space-y-2">
                 <p className="text-xs font-semibold text-base-content/60 uppercase tracking-wider">Componente de Mood</p>
                 <UserMoodCard />
+            </div>
+
+            {/* Galería de Stickers de Mood (Todos los géneros) */}
+            <div className="space-y-2">
+                <p className="text-xs font-semibold text-base-content/60 uppercase tracking-wider">Galería de Stickers (Test)</p>
+                <MoodStickersGallery />
             </div>
 
             {/* Selector de galería */}

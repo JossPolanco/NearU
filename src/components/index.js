@@ -41,3 +41,6 @@ export { default as AnniversaryItem } from './anniversaries/AnniversaryItem'
 
 // USER COMPONENTS
 export { default as UserMoodCard } from './user/UserMoodCard'
+
+// TEST COMPONENTS
+export { default as MoodStickersGallery } from './test/MoodStickersGallery'
